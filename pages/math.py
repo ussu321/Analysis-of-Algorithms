@@ -1,6 +1,9 @@
 """
 USSU Algorithm Analyzer v4.0 - Mathematical Tools Page
 Number theory, matrix operations, combinatorics, and complexity utilities.
+
+Author: Ussu (github.com/ussu321)
+Repo: https://github.com/ussu321/Analysis-of-Algorithms
 """
 import streamlit as st
 import numpy as np
@@ -19,10 +22,10 @@ with tabs[0]:
     if st.button("▶️ Compute Factorial", use_container_width=True):
         with st.spinner("Computing..."):
             result = math_tools.factorial(n_fact)
-        st.success(f"{n_fact}! = {result['result']}")
+        st.success(f"{n_fact}! = {result.get('result', 'N/A')}")
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
+            "Iterations": result.get('iterations', 0),
         })
 
     st.markdown("---")
@@ -33,10 +36,11 @@ with tabs[0]:
     if st.button("▶️ Generate Fibonacci", use_container_width=True):
         with st.spinner("Generating..."):
             result = math_tools.fibonacci(n_fib, method)
-        st.success(f"Generated {len(result['sequence'])} numbers")
+        seq = result.get('sequence', [])
+        st.success(f"Generated {len(seq)} numbers")
         if method == "recursive":
-            st.warning(f"Recursive method made {result['recursions']} recursive calls! O(2ⁿ) complexity.")
-        st.write("Sequence:", result['sequence'])
+            st.warning(f"Recursive method made {result.get('recursions', 0)} recursive calls! O(2ⁿ) complexity.")
+        st.write("Sequence:", seq)
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
             "Recursions": result.get('recursions', 0),
@@ -46,7 +50,6 @@ with tabs[0]:
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(10, 4), facecolor='#0f172a')
         ax.set_facecolor('#0f172a')
-        seq = result['sequence']
         ax.plot(range(len(seq)), seq, marker='o', color='#06b6d4', linewidth=2, markersize=6)
         ax.set_title(f"Fibonacci Sequence ({method})", color='#22d3ee', fontsize=14, fontweight='bold')
         ax.set_xlabel("Index", color='#94a3b8')
@@ -69,10 +72,10 @@ with tabs[1]:
     if st.button("▶️ Compute GCD", use_container_width=True):
         with st.spinner("Computing..."):
             result = math_tools.gcd(a, b)
-        st.success(f"GCD({a}, {b}) = {result['gcd']} in {result['steps']} steps")
+        st.success(f"GCD({a}, {b}) = {result.get('gcd', 'N/A')} in {result.get('steps', 0)} steps")
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
+            "Iterations": result.get('iterations', 0),
         })
 
     st.markdown("---")
@@ -86,10 +89,10 @@ with tabs[1]:
     if st.button("▶️ Compute Extended GCD", use_container_width=True):
         with st.spinner("Computing..."):
             result = math_tools.extended_gcd(a2, b2)
-        st.success(f"GCD({a2}, {b2}) = {result['gcd']} = {result['x']}×{a2} + {result['y']}×{b2}")
+        st.success(f"GCD({a2}, {b2}) = {result.get('gcd', 'N/A')} = {result.get('x', 'N/A')}×{a2} + {result.get('y', 'N/A')}×{b2}")
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
+            "Iterations": result.get('iterations', 0),
         })
 
 with tabs[2]:
@@ -98,14 +101,14 @@ with tabs[2]:
     if st.button("▶️ Test Primality", use_container_width=True):
         with st.spinner("Testing..."):
             result = math_tools.is_prime(n_prime)
-        status = "PRIME" if result['is_prime'] else "NOT PRIME"
-        color = "#10b981" if result['is_prime'] else "#ef4444"
+        status = "PRIME" if result.get('is_prime', False) else "NOT PRIME"
+        color = "#10b981" if result.get('is_prime', False) else "#ef4444"
         st.markdown(f"<p style='color:{color}; font-size:24px; font-weight:700;'>{n_prime} is {status}</p>", unsafe_allow_html=True)
-        st.write(f"Divisibility checks performed: {result['checks']}")
+        st.write(f"Divisibility checks performed: {result.get('checks', 0)}")
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
-            "Comparisons": result['comparisons'],
+            "Iterations": result.get('iterations', 0),
+            "Comparisons": result.get('comparisons', 0),
         })
 
     st.markdown("---")
@@ -114,12 +117,12 @@ with tabs[2]:
     if st.button("▶️ Generate Primes", use_container_width=True):
         with st.spinner("Sieving..."):
             result = math_tools.sieve_eratosthenes(n_sieve)
-        st.success(f"Found {result['count']} primes up to {n_sieve}")
-        st.write("Primes:", result['primes'])
+        st.success(f"Found {result.get('count', 0)} primes up to {n_sieve}")
+        st.write("Primes:", result.get('primes', []))
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
-            "Comparisons": result['comparisons'],
+            "Iterations": result.get('iterations', 0),
+            "Comparisons": result.get('comparisons', 0),
         })
 
 with tabs[3]:
@@ -133,10 +136,10 @@ with tabs[3]:
     if st.button("▶️ Compute Power", use_container_width=True):
         with st.spinner("Computing..."):
             result = math_tools.fast_exponentiation(base, exp)
-        st.success(f"{base}^{exp} = {result['result']}")
+        st.success(f"{base}^{exp} = {result.get('result', 'N/A')}")
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
+            "Iterations": result.get('iterations', 0),
         })
 
     st.markdown("---")
@@ -152,10 +155,10 @@ with tabs[3]:
     if st.button("▶️ Compute Modular Power", use_container_width=True):
         with st.spinner("Computing..."):
             result = math_tools.modular_exponentiation(m_base, m_exp, mod)
-        st.success(f"{m_base}^{m_exp} mod {mod} = {result['result']}")
+        st.success(f"{m_base}^{m_exp} mod {mod} = {result.get('result', 'N/A')}")
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Iterations": result['iterations'],
+            "Iterations": result.get('iterations', 0),
         })
 
     st.markdown("---")
@@ -177,11 +180,11 @@ with tabs[3]:
                 result = math_tools.matrix_multiply(A, B)
             st.success("Multiplication Complete")
             st.write("Result:")
-            st.dataframe(result['result'], use_container_width=True)
+            st.dataframe(result.get('result', []), use_container_width=True)
             metric_row({
                 "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-                "Iterations": result['iterations'],
-                "Accesses": result['accesses'],
+                "Iterations": result.get('iterations', 0),
+                "Accesses": result.get('accesses', 0),
             })
     except Exception as e:
         st.error(f"Invalid matrix input: {e}")
@@ -192,13 +195,13 @@ with tabs[4]:
     if st.button("▶️ Solve Tower of Hanoi", use_container_width=True):
         with st.spinner("Solving..."):
             result = math_tools.tower_of_hanoi(n_disks)
-        st.success(f"Total moves: {result['total_moves']} (2^{n_disks} - 1 = {2**n_disks - 1})")
+        st.success(f"Total moves: {result.get('total_moves', 0)} (2^{n_disks} - 1 = {2**n_disks - 1})")
         st.write("Moves:")
-        for move in result['moves']:
+        for move in result.get('moves', []):
             st.code(move)
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Recursions": result['recursions'],
+            "Recursions": result.get('recursions', 0),
         })
 
 with tabs[5]:
@@ -208,18 +211,18 @@ with tabs[5]:
     if st.button("▶️ Generate All Permutations", use_container_width=True):
         with st.spinner("Generating..."):
             result = math_tools.generate_permutations(arr)
-        st.success(f"Generated {result['count']} permutations")
+        st.success(f"Generated {result.get('count', 0)} permutations")
         st.write("First 20:")
-        for perm in result['permutations'][:20]:
+        for perm in result.get('permutations', [])[:20]:
             st.code(' '.join(map(str, perm)))
         metric_row({
             "Time (ms)": f"{result.get('execution_time_ms', 0):.4f}",
-            "Recursions": result['recursions'],
-            "Iterations": result['iterations'],
+            "Recursions": result.get('recursions', 0),
+            "Iterations": result.get('iterations', 0),
         })
 
 theory_box("Mathematical Foundations", 
-    "<strong>Modular arithmetic</strong> is the backbone of cryptography (RSA, Diffie-Hellman).<br>"
-    "<strong>Matrix multiplication</strong> complexity: naive O(n³), Strassen O(n^2.807), current best ~O(n^2.373).<br>"
+    "<strong>Modular arithmetic</strong> is the backbone of cryptography (RSA, Diffie-Hellman).<<br>"
+    "<strong>Matrix multiplication</strong> complexity: naive O(n³), Strassen O(n^2.807), current best ~O(n^2.373).<<br>"
     "<strong>Prime testing</strong> moved from O(√n) trial division to O(log³ n) probabilistic (Miller-Rabin) and deterministic (AKS).",
     "info")
