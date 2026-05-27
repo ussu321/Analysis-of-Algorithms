@@ -1,0 +1,191 @@
+USSU ALGORITHM ANALYZER v4.0 - PROJECT SUMMARY
+===============================================
+Author: Ussu (github.com/issu321)
+Date: 2026-05-24
+License: MIT
+
+STATISTICS
+----------
+Total Python Files: 25
+Total Lines of Code: ~4500+
+Algorithms Implemented: 50+
+Pages (Streamlit): 11
+Test Coverage: 8/8 categories passing
+
+FILE STRUCTURE
+--------------
+ussu-algorithm-analyzer-v4/
+├── app.py                    # Streamlit entrypoint (st.navigation)
+├── app_cli.py                # Terminal CLI with mode selection
+├── test.py                   # Smoke test suite
+├── requirements.txt          # Dependencies
+├── README.md                 # Full documentation
+├── USAGE.md                  # Quick start guide
+├── LICENSE                   # MIT License
+├── .gitignore                # Git ignore rules
+│
+├── .streamlit/
+│   └── config.toml           # Cyberpunk theme config
+│
+├── utils/                    # Core utilities
+│   ├── __init__.py
+│   ├── core.py               # Graph, Colors, profiling decorators
+│   ├── ui.py                 # Streamlit UI components (50+ components)
+│   └── viz.py                # Matplotlib cyberpunk plots
+│
+├── algorithms/               # Algorithm implementations
+│   ├── __init__.py
+│   ├── search.py             # 8 searching algorithms
+│   ├── sort.py               # 13 sorting algorithms
+│   ├── graph.py              # 10 graph algorithms
+│   ├── dp.py                 # 7 dynamic programming algorithms
+│   ├── greedy.py             # 5 greedy algorithms
+│   ├── backtrack.py          # 5 backtracking algorithms
+│   ├── math_tools.py         # 12 mathematical utilities
+│   ├── ada.py                # ADA theory tools
+│   └── benchmark.py          # Benchmark & profiling suite
+│
+├── pages/                    # Streamlit pages
+│   ├── __init__.py
+│   ├── home.py               # Dashboard
+│   ├── graph.py              # Interactive graph algorithms
+│   ├── search.py             # Searching with benchmarks
+│   ├── sort.py               # Sorting with step viz
+│   ├── dp.py                 # DP with table visualization
+│   ├── greedy.py             # Greedy algorithms
+│   ├── backtrack.py          # Backtracking puzzles
+│   ├── ada.py                # Master theorem, NP theory
+│   ├── math.py               # Math calculator
+│   ├── benchmark.py          # Cross-size benchmarks
+│   └── compare.py            # Head-to-head comparisons
+│
+└── scripts/                  # Startup scripts
+    ├── install.sh            # Linux/Kali installer
+    ├── install.bat           # Windows installer
+    ├── start.sh              # Linux/Kali Streamlit startup
+    ├── start.bat             # Windows Streamlit startup
+    ├── start_cli.sh          # Linux/Kali Terminal CLI
+    └── start_cli.bat         # Windows Terminal CLI
+
+ALGORITHM INVENTORY
+-------------------
+SEARCHING (8):
+  - Linear Search
+  - Binary Search (Iterative)
+  - Binary Search (Recursive)
+  - Jump Search
+  - Interpolation Search
+  - Exponential Search
+  - Ternary Search
+  - Fibonacci Search
+
+SORTING (13):
+  - Bubble Sort
+  - Selection Sort
+  - Insertion Sort
+  - Merge Sort
+  - Quick Sort
+  - Heap Sort
+  - Shell Sort
+  - Cocktail Shaker Sort
+  - Comb Sort
+  - Counting Sort
+  - Radix Sort
+  - Bucket Sort
+  - Timsort
+
+GRAPH (10):
+  - BFS (Breadth First Search)
+  - DFS Iterative
+  - DFS Recursive
+  - Dijkstra's Shortest Path
+  - Bellman-Ford
+  - Floyd-Warshall (All-Pairs)
+  - Prim's MST
+  - Kruskal's MST
+  - Topological Sort (Kahn)
+  - Kosaraju SCC
+  - Longest Path (DAG)
+  - A* Search
+
+DYNAMIC PROGRAMMING (7):
+  - 0/1 Knapsack
+  - Unbounded Knapsack
+  - Longest Common Subsequence (LCS)
+  - Edit Distance (Levenshtein)
+  - Matrix Chain Multiplication
+  - Coin Change (Min Coins)
+  - Coin Change (Ways)
+  - Longest Increasing Subsequence (LIS)
+
+GREEDY (5):
+  - Activity Selection
+  - Fractional Knapsack
+  - Huffman Coding
+  - Job Sequencing with Deadlines
+  - Minimum Coins (Greedy)
+
+BACKTRACKING (5):
+  - N-Queens
+  - Sudoku Solver
+  - Subset Sum
+  - Graph Coloring
+  - Hamiltonian Cycle
+
+MATH TOOLS (12):
+  - Factorial
+  - Fibonacci (3 methods)
+  - Euclidean GCD
+  - Extended GCD (Bezout)
+  - Fast Exponentiation
+  - Modular Exponentiation
+  - Primality Test
+  - Sieve of Eratosthenes
+  - Matrix Multiplication
+  - Tower of Hanoi
+  - Permutations
+
+ADA THEORY:
+  - Big-O / Big-Omega / Big-Theta / Little-o / Little-omega
+  - Master Theorem Solver
+  - Recursion Tree Calculator
+  - Substitution Method Demo
+  - Amortized Analysis (3 methods)
+  - Probabilistic Analysis
+  - NP-Completeness Reference
+  - Paradigm Comparison (5 paradigms)
+
+FEATURES
+--------
+✅ Cyberpunk Streamlit UI with custom CSS
+✅ Terminal CLI with mode selection
+✅ Real-time performance profiling (time + memory)
+✅ Operation counters (comparisons, swaps, accesses, recursions)
+✅ Step-by-step sorting visualization
+✅ Graph visualization with NetworkX
+✅ DP table heatmap visualization
+✅ Cross-size benchmark suites
+✅ Statistical profiling (mean, median, std dev)
+✅ Kali Linux compatible startup scripts
+✅ Windows 11 batch files
+✅ Proper venv handling for non-interactive shells
+
+DESIGN PRINCIPLES
+-----------------
+- 50-30-20 Color Rule: Deep Slate (50%), Charcoal (30%), Cyan (20%)
+- Orbitron + Rajdhani fonts for cyberpunk aesthetic
+- Every algorithm wrapped with tracemalloc + time.perf_counter
+- Modular architecture: utils / algorithms / pages separation
+- Session state management for Streamlit persistence
+- Switch-case menu dispatch for CLI efficiency
+
+TEST RESULTS
+------------
+✅ Core utilities (with Streamlit fallback)
+✅ Searching algorithms
+✅ Sorting algorithms
+✅ Graph algorithms
+✅ Dynamic programming
+✅ Greedy algorithms
+✅ Backtracking
+✅ Math tools & ADA theory

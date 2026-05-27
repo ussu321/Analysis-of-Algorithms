@@ -1,0 +1,10 @@
+# USSU Algorithm Analyzer v4.0 — Requirements
+# Python 3.10+ | Streamlit 1.36+ required for st.navigation / st.Page
+
+streamlit>=1.36.0
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+networkx>=3.1
+Pillow>=10.0.0
+plotly>=5.15.0
